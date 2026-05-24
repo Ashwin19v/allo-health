@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Package2 } from "lucide-react";
+import { Package2, Clock } from "lucide-react";
 import { ThemeToggle } from "./theme-toggle";
 
 export function SiteHeader() {
@@ -18,7 +18,16 @@ export function SiteHeader() {
         <span className="text-muted-foreground text-sm hidden md:inline flex-1 text-center">
           Multi-warehouse reservation system
         </span>
-        <ThemeToggle />
+        <div className="flex items-center gap-3">
+          <Link
+            href="/reservations"
+            className="flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
+          >
+            <Clock className="size-4" />
+            <span className="hidden sm:inline">Reservations</span>
+          </Link>
+          <ThemeToggle />
+        </div>
       </div>
     </header>
   );

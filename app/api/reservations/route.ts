@@ -16,6 +16,29 @@ import {
   InventoryNotFoundError,
   LockAcquisitionError,
 } from "@/lib/reservations/service";
+import { prisma } from "@/lib/prisma";
+import { serializeReservation } from "@/lib/reservations/serialize";
+
+export async function GET() {
+  try {
+    const reservations = await prisma.reservation.findMany({
+      where: {
+        status: { in: ["PENDING", "CONFIRMED"] },
+      },
+      include: {
+        product: true,
+        warehouse: true,
+      },
+      orderBy: { createdAt: "desc" },
+    });
+
+    const serialized = reservations.map(serializeReservation);
+    return NextResponse.json({ reservations: serialized });
+  } catch (error) {
+    console.error("[GET /api/reservations]", error);
+    return jsonError(500, "Failed to load reservations");
+  }
+}
 
 export async function POST(request: Request) {
   try {
