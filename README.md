@@ -1,5 +1,9 @@
 # Allo Inventory Reservation System
 
+```bash
+Live url : https://allo-health-eng.vercel.app
+```
+
 Production-style take-home exercise: a **multi-warehouse inventory reservation system** built with Next.js 15, Prisma, Supabase Postgres, Upstash Redis, and shadcn/ui.
 
 ## Features
@@ -13,13 +17,13 @@ Production-style take-home exercise: a **multi-warehouse inventory reservation s
 
 ## Tech stack
 
-| Layer | Choice |
-|-------|--------|
-| Framework | Next.js 15 (App Router) + TypeScript (strict) |
-| Database | PostgreSQL via Supabase + Prisma 7 ORM (`@prisma/adapter-pg`) |
-| Concurrency | Upstash Redis (SET NX EX locks) |
-| Validation | Zod |
-| UI | Tailwind CSS v4 + shadcn/ui + Lucide |
+| Layer       | Choice                                                        |
+| ----------- | ------------------------------------------------------------- |
+| Framework   | Next.js 15 (App Router) + TypeScript (strict)                 |
+| Database    | PostgreSQL via Supabase + Prisma 7 ORM (`@prisma/adapter-pg`) |
+| Concurrency | Upstash Redis (SET NX EX locks)                               |
+| Validation  | Zod                                                           |
+| UI          | Tailwind CSS v4 + shadcn/ui + Lucide                          |
 
 ## Quick start (local)
 
@@ -64,15 +68,15 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## API endpoints
 
-| Method | Path | Description |
-|--------|------|-------------|
-| `GET` | `/api/products` | Products with stock per warehouse |
-| `GET` | `/api/warehouses` | All warehouses |
-| `POST` | `/api/reservations` | Create reservation (409 if insufficient stock / lock contention) |
-| `GET` | `/api/reservations/:id` | Reservation details (lazy-expires if past `expiresAt`) |
-| `POST` | `/api/reservations/:id/confirm` | Confirm purchase (410 if expired) |
-| `POST` | `/api/reservations/:id/release` | Cancel / release hold |
-| `GET` | `/api/cron/expire-reservations` | Cron job to batch-expire stale reservations |
+| Method | Path                            | Description                                                      |
+| ------ | ------------------------------- | ---------------------------------------------------------------- |
+| `GET`  | `/api/products`                 | Products with stock per warehouse                                |
+| `GET`  | `/api/warehouses`               | All warehouses                                                   |
+| `POST` | `/api/reservations`             | Create reservation (409 if insufficient stock / lock contention) |
+| `GET`  | `/api/reservations/:id`         | Reservation details (lazy-expires if past `expiresAt`)           |
+| `POST` | `/api/reservations/:id/confirm` | Confirm purchase (410 if expired)                                |
+| `POST` | `/api/reservations/:id/release` | Cancel / release hold                                            |
+| `GET`  | `/api/cron/expire-reservations` | Cron job to batch-expire stale reservations                      |
 
 ### Create reservation
 
@@ -176,13 +180,13 @@ When `Idempotency-Key` header is present:
 
 ## Trade-offs
 
-| Decision | Rationale | Cost |
-|----------|-----------|------|
-| Redis lock + PG `FOR UPDATE` | Strong correctness across serverless instances | Extra latency (~tens of ms) per mutation |
-| Cron every minute | Simple, reliable expiry without background workers | Up to ~1 min delay before cron releases stock (lazy read compensates) |
-| Polling every 3s on reservation page | No WebSockets infra; works on Vercel | Slightly higher API traffic |
-| `db push` vs migrations | Faster setup for take-home | Production would use `prisma migrate` |
-| Supabase env vars included but unused in UI | Ready for future auth/realtime | Extra env vars |
+| Decision                                    | Rationale                                          | Cost                                                                  |
+| ------------------------------------------- | -------------------------------------------------- | --------------------------------------------------------------------- |
+| Redis lock + PG `FOR UPDATE`                | Strong correctness across serverless instances     | Extra latency (~tens of ms) per mutation                              |
+| Cron every minute                           | Simple, reliable expiry without background workers | Up to ~1 min delay before cron releases stock (lazy read compensates) |
+| Polling every 3s on reservation page        | No WebSockets infra; works on Vercel               | Slightly higher API traffic                                           |
+| `db push` vs migrations                     | Faster setup for take-home                         | Production would use `prisma migrate`                                 |
+| Supabase env vars included but unused in UI | Ready for future auth/realtime                     | Extra env vars                                                        |
 
 ## Project structure
 
