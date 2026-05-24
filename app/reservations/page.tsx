@@ -42,7 +42,7 @@ export default async function ReservationsPage() {
   const reservations = await getActiveReservations();
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background via-background to-background/95 dark:from-background dark:via-background dark:to-background/90">
+    <div className="min-h-screen bg-linear-to-br from-background via-background to-background/95 dark:from-background dark:via-background dark:to-background/90">
       <SiteHeader />
       <main className="mx-auto max-w-4xl px-4 py-12">
         <Link
